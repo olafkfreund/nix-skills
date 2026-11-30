@@ -1,4 +1,4 @@
-Upstream source: [docs/manual/nix-flakes/nix-darwin.md](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/nix-flakes/nix-darwin.md)
+Upstream source: [docs/manual/nix-flakes/nix-darwin.md](https://github.com/nix-community/home-manager/blob/5f5abf5eb8de62d954232f3797b5bf4505656b91/docs/manual/nix-flakes/nix-darwin.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
