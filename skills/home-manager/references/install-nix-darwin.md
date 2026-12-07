@@ -1,4 +1,4 @@
-Upstream source: [docs/manual/installation/nix-darwin.md](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/installation/nix-darwin.md)
+Upstream source: [docs/manual/installation/nix-darwin.md](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/installation/nix-darwin.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
@@ -19,10 +19,10 @@ $ nix-channel --add https://github.com/nix-community/home-manager/archive/master
 $ nix-channel --update
 ```
 
-and if you follow a Nixpkgs version 26.05 channel, you can run
+and if you follow a Nixpkgs version 26.11 channel, you can run
 
 ``` shell
-$ nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz home-manager
+$ nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz home-manager
 $ nix-channel --update
 ```
 
@@ -49,7 +49,7 @@ home-manager.users.eve = { pkgs, ... }: {
 
   # The state version is required and should stay at the version you
   # originally installed.
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 };
 ```
 
@@ -73,7 +73,7 @@ or
 ```
 
 to your shell configuration, depending on whether
-[home-manager.useUserPackages](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/installation/nix-darwin.md#nix-darwin-opt-home-manager.useUserPackages) is enabled. This
+[home-manager.useUserPackages](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/installation/nix-darwin.md#nix-darwin-opt-home-manager.useUserPackages) is enabled. This
 file can be sourced directly by POSIX.2-like shells such as
 [Bash](https://www.gnu.org/software/bash/) or [Z
 shell](http://zsh.sourceforge.net/). [Fish](https://fishshell.com) users
@@ -128,5 +128,5 @@ Use `home-manager.sharedModules` to add Home Manager modules to every user
 declared under `home-manager.users`.
 :::
 
-Once installed you can see [Using Home Manager](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/usage.md#ch-usage) for a more detailed
+Once installed you can see [Using Home Manager](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/usage.md#ch-usage) for a more detailed
 description of Home Manager and how to use it.

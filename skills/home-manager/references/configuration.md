@@ -1,4 +1,4 @@
-Upstream source: [docs/manual/usage/configuration.md](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/usage/configuration.md)
+Upstream source: [docs/manual/usage/configuration.md](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/usage/configuration.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
@@ -24,7 +24,7 @@ A fresh install of Home Manager will generate a minimal
   # You can update Home Manager without changing this value. See
   # the Home Manager release notes for a list of state version
   # changes in each release.
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
@@ -69,7 +69,7 @@ follows:
   # You can update Home Manager without changing this value. See
   # the Home Manager release notes for a list of state version
   # changes in each release.
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
@@ -91,7 +91,7 @@ follows:
 ```
 
 -   Nixpkgs packages can be installed to the user profile using
-    [home.packages](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/usage/configuration.md#opt-home.packages).
+    [home.packages](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/usage/configuration.md#opt-home.packages).
 
 -   The option names of a program module typically start with
     `programs.<package name>`.
