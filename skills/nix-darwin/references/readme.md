@@ -1,4 +1,4 @@
-Upstream source: [README.md](https://github.com/nix-darwin/nix-darwin/blob/4cff07de74b50e64bdd68cd4e722ab5b6b35ee48/README.md)
+Upstream source: [README.md](https://github.com/nix-darwin/nix-darwin/blob/47d60cdb05938286ffaa99a5a8bdb88fff23b983/README.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
@@ -15,7 +15,10 @@ nix-darwin is built up around [Nixpkgs](https://github.com/NixOS/nixpkgs), quite
 
 ## Prerequisites
 
-The only prerequisite is a Nix implementation; both Nix and Lix are supported.
+You need a Mac with Apple silicon and either Nix or Lix.
+
+26.05 was the last release to support Intel Macs. On Intel, use the `nix-darwin-26.05` branch with `nixpkgs-26.05-darwin`.
+If you use the flake template, change `nixpkgs.hostPlatform` from `"aarch64-darwin"` to `"x86_64-darwin"`.
 
 As the official Nix installer does not include an automated uninstaller, and manual uninstallation on macOS is a complex process, we recommend using the [Lix installer](https://lix.systems/install/#on-any-other-linuxmacos-system), which supports both flake-based and channel-based setups.
 
@@ -43,13 +46,11 @@ cd /etc/nix-darwin
 
 # To use Nixpkgs unstable:
 nix flake init -t nix-darwin/master
-# To use Nixpkgs 26.05:
-nix flake init -t nix-darwin/nix-darwin-26.05
+# To use Nixpkgs 26.11:
+nix flake init -t nix-darwin/nix-darwin-26.11
 
 sed -i '' "s/simple/$(scutil --get LocalHostName)/" flake.nix
 ```
-
-Make sure to check if `nixpkgs.hostPlatform` is set to either `x86_64-darwin` for Intel or `aarch64-darwin` for Apple Silicon.
 
 </details>
 
@@ -64,9 +65,9 @@ Add the following to `flake.nix` in the same folder as `configuration.nix`:
   description = "John's darwin system";
 
   inputs = {
-    # Use `github:NixOS/nixpkgs/nixpkgs-26.05-darwin` to use Nixpkgs 26.05.
+    # Use `github:NixOS/nixpkgs/nixpkgs-26.11` to use Nixpkgs 26.11.
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    # Use `github:nix-darwin/nix-darwin/nix-darwin-26.05` to use Nixpkgs 26.05.
+    # Use `github:nix-darwin/nix-darwin/nix-darwin-26.11` to use Nixpkgs 26.11.
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -81,7 +82,7 @@ Add the following to `flake.nix` in the same folder as `configuration.nix`:
 
 Make sure to replace `Johns-MacBook` with your hostname which you can find by running `scutil --get LocalHostName`.
 
-Make sure to set `nixpkgs.hostPlatform` in your `configuration.nix` to either `x86_64-darwin` (Intel) or `aarch64-darwin` (Apple Silicon).
+Set `nixpkgs.hostPlatform = "aarch64-darwin";` in your `configuration.nix` for Apple silicon.
 
 </details>
 
@@ -92,8 +93,8 @@ Unlike NixOS, `nix-darwin` does not have an installer, you can just run `darwin-
 ```bash
 # To use Nixpkgs unstable:
 sudo nix run nix-darwin/master#darwin-rebuild -- switch
-# To use Nixpkgs 26.05:
-sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch
+# To use Nixpkgs 26.11:
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch
 ```
 
 ### Step 3. Using `nix-darwin`
@@ -129,15 +130,15 @@ nix-darwin.lib.darwinSystem {
 
 ### Step 1. Creating `configuration.nix`
 
-Copy the [simple](https://github.com/nix-darwin/nix-darwin/blob/4cff07de74b50e64bdd68cd4e722ab5b6b35ee48/modules/examples/simple.nix) example to `/etc/nix-darwin/configuration.nix`.
+Copy the [simple](https://github.com/nix-darwin/nix-darwin/blob/47d60cdb05938286ffaa99a5a8bdb88fff23b983/modules/examples/simple.nix) example to `/etc/nix-darwin/configuration.nix`.
 
 ### Step 2. Adding `nix-darwin` channel
 
 ```bash
 # If you use Nixpkgs unstable (the default):
 sudo nix-channel --add https://github.com/nix-darwin/nix-darwin/archive/master.tar.gz darwin
-# If you use Nixpkgs 26.05:
-sudo nix-channel --add https://github.com/nix-darwin/nix-darwin/archive/nix-darwin-26.05.tar.gz darwin
+# If you use Nixpkgs 26.11:
+sudo nix-channel --add https://github.com/nix-darwin/nix-darwin/archive/nix-darwin-26.11.tar.gz darwin
 
 sudo nix-channel --update
 ```
