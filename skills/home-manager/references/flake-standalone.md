@@ -1,4 +1,4 @@
-Upstream source: [docs/manual/nix-flakes/standalone.md](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/nix-flakes/standalone.md)
+Upstream source: [docs/manual/nix-flakes/standalone.md](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/nix-flakes/standalone.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
@@ -15,10 +15,10 @@ then to generate and activate a basic configuration run the command
 $ nix run home-manager/master -- init --switch
 ```
 
-For Nixpkgs or NixOS version 26.05 run
+For Nixpkgs or NixOS version 26.11 run
 
 ``` shell
-$ nix run home-manager/release-26.05 -- init --switch
+$ nix run home-manager/release-26.11 -- init --switch
 ```
 
 This will generate a `flake.nix` and a `home.nix` file in
@@ -63,7 +63,7 @@ $ # Edit files in ~/.config/home-manager
 $ nix run home-manager/$branch -- init --switch
 ```
 
-Where `$branch` is one of `master` or `release-26.05`.
+Where `$branch` is one of `master` or `release-26.11`.
 
 After the initial activation has completed successfully then building
 and activating your flake-based configuration is as simple as

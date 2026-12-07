@@ -1,4 +1,4 @@
-Upstream source: [docs/manual/installation/standalone.md](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/installation/standalone.md)
+Upstream source: [docs/manual/installation/standalone.md](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/installation/standalone.md)
 
 Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
@@ -23,10 +23,10 @@ Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
     $ nix-channel --update
     ```
 
-    and if you follow a Nixpkgs version 26.05 channel you can run
+    and if you follow a Nixpkgs version 26.11 channel you can run
 
     ``` shell
-    $ nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz home-manager
+    $ nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz home-manager
     $ nix-channel --update
     ```
 
@@ -72,8 +72,8 @@ Modified excerpt from the upstream project; see [LICENSE](../LICENSE).
 
 If instead of using channels you want to run Home Manager from a Git
 checkout of the repository then you can use the
-[home-manager.path](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/installation/standalone.md#opt-programs.home-manager.path) option to specify the absolute
+[home-manager.path](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/installation/standalone.md#opt-programs.home-manager.path) option to specify the absolute
 path to the repository.
 
-Once installed you can see [Using Home Manager](https://github.com/nix-community/home-manager/blob/0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0/docs/manual/usage.md#ch-usage) for a more detailed
+Once installed you can see [Using Home Manager](https://github.com/nix-community/home-manager/blob/b477e688fdb29844e805cc87dd2417875fbdb853/docs/manual/usage.md#ch-usage) for a more detailed
 description of Home Manager and how to use it.
